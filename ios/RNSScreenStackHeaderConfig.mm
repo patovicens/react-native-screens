@@ -642,6 +642,16 @@ RNS_IGNORE_SUPER_CALL_END
       }
       case RNSScreenStackHeaderSubviewTypeRight: {
         UIBarButtonItem *buttonItem = [[UIBarButtonItem alloc] initWithCustomView:subview];
+        
+        // Add size constraints to prevent elongation of single-button components (iOS26)
+        // Single button - apply 36x36 constraint to prevent elongation
+        if (subview.subviews.count <= 1) {
+          CGFloat width = 36.0;
+          CGFloat height = 36.0;
+          [subview.widthAnchor constraintEqualToConstant:width].active = YES;
+          [subview.heightAnchor constraintEqualToConstant:height].active = YES;
+        }
+        
         navitem.rightBarButtonItem = buttonItem;
         break;
       }
